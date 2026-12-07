@@ -70,7 +70,9 @@ _gh-patchworklabsorg-o: # @patchworklabsorg/infra
   type: TXT
   value: cee2c56f89
 
-cf2024-1._domainkey: # TODO owner unknown, added from Cloudflare on 2026-12-07
+# Cloudflare Email Routing made and locked this key when it was turned on for
+# log.patchworklabs.org (mailtrail, the Patchwork Labs email archive).
+cf2024-1._domainkey: # @patchworklabsorg/infra
   octodns:
     cloudflare:
       auto-ttl: true
@@ -157,7 +159,11 @@ krater-storage: # @patchworklabsorg/infra
   type: A
   value: 129.213.163.213
 
-log: # TODO owner unknown, added from Cloudflare on 2026-12-07
+# mailtrail: the email archive for Patchwork Labs (singlefeather/mailtrail).
+# Cloudflare Email Routing made and locked these MX and TXT records for this
+# subdomain only, so the hidden archive address can receive mail. The apex MX
+# stays on Google.
+log: # @patchworklabsorg/infra
   - octodns:
       cloudflare:
         auto-ttl: true
