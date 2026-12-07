@@ -162,8 +162,16 @@ krater-storage: # @patchworklabsorg/infra
 # mailtrail: the email archive for Patchwork Labs (singlefeather/mailtrail).
 # Cloudflare Email Routing made and locked these MX and TXT records for this
 # subdomain only, so the hidden archive address can receive mail. The apex MX
-# stays on Google.
+# stays on Google. The proxied A record lets the Worker route
+# log.patchworklabs.org/* match; 192.0.2.1 is a documentation address that
+# Cloudflare never connects to. The web UI is behind Cloudflare Access.
 log: # @patchworklabsorg/infra
+  - octodns:
+      cloudflare:
+        proxied: true
+    ttl: 300
+    type: A
+    value: 192.0.2.1
   - octodns:
       cloudflare:
         auto-ttl: true
