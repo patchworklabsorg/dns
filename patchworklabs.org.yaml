@@ -39,6 +39,8 @@
     type: TXT
     values:
       - google-site-verification=OjTBuEBXcUdIOVzjidh1sCMfvAYvabpQWnkGfFFQQA4
+      # Keyoxide identity proof for the OpenPGP key of jasper@patchworklabs.org
+      - openpgp4fpr:00E643C21FAC965FFB28D3B714D0D45A1DADAAFA
       - Owned by Patchwork Labs Inc (patchworklabs.org) a registered 501(c)(3) nonprofit organization.
       - v=spf1 include:_spf.google.com ~all
       - slack-domain-verification=ST5I2hJgX8CutN19stoedtub8ODxC2KwlHcbpKtb
