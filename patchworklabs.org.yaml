@@ -3,6 +3,9 @@
 # thimble VPN (vpn) and the Traefik origin certificates on alastor. The other
 # three: Cloudflare Universal SSL for the proxied names. iodef is where a CA
 # reports a refused request.
+#
+# TXT: the openpgp4fpr value is the Keyoxide identity proof for the OpenPGP key
+# of jasper@patchworklabs.org.
 "": # @patchworklabsorg/infra
   - ttl: 120
     type: MX
@@ -39,7 +42,6 @@
     type: TXT
     values:
       - google-site-verification=OjTBuEBXcUdIOVzjidh1sCMfvAYvabpQWnkGfFFQQA4
-      # Keyoxide identity proof for the OpenPGP key of jasper@patchworklabs.org
       - openpgp4fpr:00E643C21FAC965FFB28D3B714D0D45A1DADAAFA
       - Owned by Patchwork Labs Inc (patchworklabs.org) a registered 501(c)(3) nonprofit organization.
       - v=spf1 include:_spf.google.com ~all
