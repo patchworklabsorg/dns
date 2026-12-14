@@ -240,7 +240,8 @@ resend._domainkey.sandbox: # PWL7A1CE1F3CB / jasper@patchworklabs.org
   type: TXT
   value: p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDxua1n4Hmk59q+hfD5XNVGh2izW+4sQZO6geNKIfiiAFkJV1yE2WJFZA+AJLIYGNbZ5YZTi89iWhodFCtOjynMHL0a0AvE/rA09NDp22b3J2pSxp2Xd0h5tRsmyL2yx8lCor4G9QCu6EkZz4jY3VXQOSQICnDnzMaBeV4hyebeYwIDAQAB
 
-# Weave (Patchwork Labs IDP) sends email through Resend from send.weave.
+# Weave (Patchwork Labs IDP) sends email through Resend. send.weave is its
+# older Return-Path; Forge uses mail.weave (above).
 resend._domainkey.weave: # @patchworklabsorg/weave
   ttl: 3600
   type: TXT
