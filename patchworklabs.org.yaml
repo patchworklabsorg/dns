@@ -195,6 +195,13 @@ log: # @patchworklabsorg/infra
     type: TXT
     value: v=spf1 include:_spf.mx.cloudflare.net ~all
 
+# Weave sends through Resend Forge with mail.weave as its Return-Path. The
+# older send.weave records stay until Resend no longer checks them.
+mail.weave: # @patchworklabsorg/weave
+  ttl: 3600
+  type: CNAME
+  value: send.forge.rmta.net.
+
 openpgpkey: # @patchworklabsorg/infra
   ttl: 300
   type: CNAME
@@ -220,6 +227,14 @@ quilt-staging: # @patchworklabsorg/infra
   type: A
   value: 129.213.163.213
 
+# patchworklabs.org sends through Resend (Forge) from the root domain, for
+# example the donation gift letters from donations@patchworklabs.org
+# (patchworklabsorg/patchworklabs.org src/app/api/stripe/webhook).
+resend._domainkey: # PWL7A1CE1F3CB / jasper@patchworklabs.org
+  ttl: 3600
+  type: TXT
+  value: p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDiavGGfglxC9jLG08/etxalSa2pOEXv78+faS/zageJxzAIjxQXQ1skgEs4WaKE6vZisiYYakxU4XHV+lI5xcrD0Fn2yANfVfSxCgKpZo9Y1qLAA1hr8u4+zmxiN9Xq5i2r9XgrbuNhIX5goXcNJXQdIuVdSeQr4QNLHPWtlfIxQIDAQAB
+
 resend._domainkey.sandbox: # PWL7A1CE1F3CB / jasper@patchworklabs.org
   ttl: 3600
   type: TXT
@@ -230,6 +245,11 @@ resend._domainkey.weave: # @patchworklabsorg/weave
   ttl: 3600
   type: TXT
   value: p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCw686PBvLW3WwbVohPhkkxGXnkfIj4Qe+1h0t64WPqZcu70jF0SrbdfGU7yKgpnAA7/JvtkngYPfc85EGGHxrD83MG5DQ60vK9EPn5PExt4iYWwfMRSJ0solhKeu/8//YLvn7Lq7O+1HaFp566qH4RZ8xa5hENZy5rqEkmIpoHFQIDAQAB
+
+rsend: # PWL7A1CE1F3CB / jasper@patchworklabs.org
+  ttl: 3600
+  type: CNAME
+  value: rsend.forge.rmta.net.
 
 rsend.sandbox: # PWL7A1CE1F3CB / jasper@patchworklabs.org
   ttl: 3600
@@ -256,6 +276,11 @@ selvage-staging: # @patchworklabsorg/infra
   ttl: 120
   type: A
   value: 129.213.163.213
+
+send: # PWL7A1CE1F3CB / jasper@patchworklabs.org
+  ttl: 3600
+  type: CNAME
+  value: send.forge.rmta.net.
 
 send.sandbox: # PWL7A1CE1F3CB / jasper@patchworklabs.org
   ttl: 3600
