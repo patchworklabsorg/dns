@@ -136,16 +136,16 @@ It should print `## No changes were planned`. Until it does, the
 ### 4. Required checks and code owner review
 
 `docs/ruleset-main.json` is the ruleset for `main`. It requires one approving
-review from a code owner, squash merge, resolved review threads, and these five
+review from a code owner, squash merge, resolved review threads, and these three
 checks:
 
-`yaml syntax`, `dns records`, `tools tests`, `plan the change`,
-`cloudflare in sync`.
+`yaml syntax`, `dns records`, `tools tests`.
+
+Do not require `plan the change` or `cloudflare in sync`. They run on
+`pull_request_target` only, so they never report in the merge queue, and the
+queue would stop. Read both on the pull request before you add it to the queue.
 
 Apply it only after these workflows are on `main` and step 3 has merged.
-`plan.yml` runs on `pull_request_target`, which reads the workflow from `main`.
-Before that, `plan the change` and `cloudflare in sync` never start, and every
-pull request waits on checks that cannot run.
 
 Create it:
 

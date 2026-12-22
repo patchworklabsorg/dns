@@ -168,8 +168,9 @@ not know about that change, so the next deploy would undo it.
 
 The nightly job reads Cloudflare, folds anything new into the zone files, and
 opens a pull request. The change keeps its history and gets an owner. The
-`cloudflare in sync` check blocks other merges until that pull request lands,
-so nobody can overwrite the change by accident.
+`cloudflare in sync` check fails on other pull requests until that one lands.
+GitHub does not block a merge on it, so do not merge while it is red: the
+deploy would overwrite the change.
 
 See [`docs/runbook.md`](./docs/runbook.md) for what to do when a check fails.
 

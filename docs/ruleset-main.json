@@ -68,12 +68,6 @@
           },
           {
             "context": "tools tests"
-          },
-          {
-            "context": "plan the change"
-          },
-          {
-            "context": "cloudflare in sync"
           }
         ]
       }
