@@ -146,9 +146,6 @@ Do not require `plan the change` or `cloudflare in sync`. They run on
 queue would stop. Read both on the pull request before you add it to the queue.
 
 Apply it only after these workflows are on `main` and step 3 has merged.
-`plan.yml` runs on `pull_request_target`, which reads the workflow from `main`.
-Before that, `plan the change` and `cloudflare in sync` never start, and every
-pull request waits on checks that cannot run.
 
 Create it:
 

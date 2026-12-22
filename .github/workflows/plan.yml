@@ -1,7 +1,8 @@
 name: plan
 
 # Shows a reviewer exactly which DNS records a pull request would change, and
-# blocks the merge when Cloudflare has drifted away from main.
+# fails when Cloudflare has drifted away from main. It is not a required check,
+# because it cannot run in the merge queue: do not merge while it is red.
 #
 # SECURITY. This workflow uses `pull_request_target`, so it can read secrets
 # even on a pull request from a fork. That is only safe because it never runs
