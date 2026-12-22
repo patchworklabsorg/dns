@@ -8,6 +8,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  # The merge queue tests each pull request on top of main. Without this
+  # trigger the required checks never report and the queue stops.
+  merge_group:
   workflow_dispatch:
 
 permissions:
