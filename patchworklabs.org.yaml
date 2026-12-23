@@ -111,6 +111,17 @@ forms: # adam.sidwa@patchworklabs.org
   type: A
   value: 129.213.163.213
 
+# Redirects to krater.patchworklabs.org, the Project Ganymede portal. nginx on
+# warp answers behind alastor's edge (patchworklabsorg/infra
+# hosts/warp/redirects.nix).
+ganymede: # @patchworklabsorg/infra
+  octodns:
+      cloudflare:
+        proxied: true
+  ttl: 120
+  type: A
+  value: 129.213.163.213
+
 # Google Workspace DKIM authentication
 google._domainkey: # @patchworklabsorg/infra
   type: TXT
