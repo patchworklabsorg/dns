@@ -5,21 +5,17 @@
 # reports a refused request.
 #
 # TXT: the openpgp4fpr value is the Keyoxide identity proof for the OpenPGP key
-# of jasper@patchworklabs.org.
+# of jasper@patchworklabs.org. MS=ms31447951 proves to Microsoft 365 that we own
+# the domain. SPF allows Microsoft 365 and Google Workspace.
+#
+# MX: Microsoft 365 (Exchange Online) gets the mail since 2026-12-23. HackBoston
+# and hackathon.help stay on Google Workspace, on their own domains.
 "": # @patchworklabsorg/infra
   - ttl: 120
     type: MX
-    values:
-      - exchange: aspmx.l.google.com.
-        preference: 1
-      - exchange: alt1.aspmx.l.google.com.
-        preference: 5
-      - exchange: alt2.aspmx.l.google.com.
-        preference: 5
-      - exchange: alt3.aspmx.l.google.com.
-        preference: 10
-      - exchange: alt4.aspmx.l.google.com.
-        preference: 10
+    value:
+      exchange: patchworklabs-org.mail.protection.outlook.com.
+      preference: 0
   - ttl: 3600
     type: CAA
     values:
@@ -44,7 +40,8 @@
       - google-site-verification=OjTBuEBXcUdIOVzjidh1sCMfvAYvabpQWnkGfFFQQA4
       - openpgp4fpr:00E643C21FAC965FFB28D3B714D0D45A1DADAAFA
       - Owned by Patchwork Labs Inc (patchworklabs.org) a registered 501(c)(3) nonprofit organization.
-      - v=spf1 include:_spf.google.com ~all
+      - MS=ms31447951
+      - v=spf1 include:_spf.google.com include:spf.protection.outlook.com ~all
       - slack-domain-verification=ST5I2hJgX8CutN19stoedtub8ODxC2KwlHcbpKtb
       - stripe-verification=2EACE39B000887BB0491EB25506F91621A1E1097C9DE7C5C7C9E4E9F8701137E
   - octodns:
@@ -267,6 +264,17 @@ rsend.sandbox: # PWL7A1CE1F3CB / jasper@patchworklabs.org
   ttl: 3600
   type: CNAME
   value: rsend.forge.rmta.net.
+
+# Microsoft 365 DKIM. Microsoft holds the keys and changes them.
+selector1._domainkey: # @patchworklabsorg/infra
+  ttl: 3600
+  type: CNAME
+  value: selector1-patchworklabs-org._domainkey.patchworklabs.a-v1.dkim.mail.microsoft.
+
+selector2._domainkey: # @patchworklabsorg/infra
+  ttl: 3600
+  type: CNAME
+  value: selector2-patchworklabs-org._domainkey.patchworklabs.a-v1.dkim.mail.microsoft.
 
 # Selvage, the Patchwork Slack bot, on twill behind alastor (patchworklabsorg/infra
 # nixosModules.edge-alastor). Proxied: the Slack request URLs (/slack/) and /up only.
