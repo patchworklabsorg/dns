@@ -22,7 +22,7 @@ The repository uses OctoDNS with Cloudflare as the DNS provider and YAML configu
 ### DNS Operations
 - **Validate (no token needed)**: `./bin/validate`
 - **List zones**: `./bin/zones`
-- **Plan (preview changes)**: `./bin/plan` (`./bin/dry-run` is an alias)
+- **Plan (preview changes)**: `./bin/plan`
 - **Dump live Cloudflare state**: `./bin/dump .live`
 - **Apply DNS changes**: `./bin/sync`. Only the `deploy` workflow should run it.
 - **Run tool tests**: `python -m unittest discover -s tools -p 'test_*.py' -v`

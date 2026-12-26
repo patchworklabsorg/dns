@@ -1,5 +1,0 @@
-#!/bin/sh
-# Alias for ./bin/plan, kept because older docs and habits refer to it.
-set -eu
-
-exec "$(dirname "$0")/plan" "$@"
