@@ -16,7 +16,8 @@ Thank you for helping run the Patchwork Labs DNS. This file covers the rules. Th
    enforces it.
 5. Read the `octoDNS plan` comment on your pull request before you ask for a
    review. It is the exact list of changes the merge will make. A pull request
-   from a fork gets the plan after a reviewer pushes it to this repository.
+   from a fork gets no plan. A reviewer copies its zone files to a branch in
+   this repository, and the plan appears on the pull request from that branch.
 6. Answer review comments on the same pull request. Do not close it and open a
    new one.
 

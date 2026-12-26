@@ -28,6 +28,10 @@ as serious:
 request from a fork, and its jobs are skipped there. Do not change the trigger
 to `pull_request_target`, which gives the secrets to pull requests from forks.
 
+Never push a branch from a fork to this repository. GitHub runs the workflow
+files of the branch, with the secrets, so a changed workflow could read a token
+that can write. Copy only the zone files at the repository root.
+
 For a branch in this repository, it checks out `main` and runs `main`'s
 scripts. From the pull request it copies only the zone files at the repository
 root, which are data. `validate.yml` is the workflow that runs against pull

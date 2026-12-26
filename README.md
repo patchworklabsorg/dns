@@ -85,9 +85,12 @@ A bot posts a **plan** on your pull request. It lists every record the merge
 would create, change, or delete. Read it. If it shows something you did not
 intend, fix your branch.
 
-A pull request from a fork gets no plan, because the plan needs a Cloudflare
-token. A reviewer checks your change, then pushes it to a branch in this
-repository to get the plan.
+A pull request from a fork gets no plan and no drift check, because both need a
+Cloudflare token. They show as skipped, which is not a pass. A reviewer checks
+your change, copies only the zone files (`*.yaml` in the root) to a branch in
+this repository, and merges the pull request from that branch. The reviewer
+never pushes your branch here, because a workflow file in it would run with this
+repository's secrets.
 
 The code owners are asked to review automatically.
 
