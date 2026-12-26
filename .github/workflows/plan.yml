@@ -4,20 +4,23 @@ name: plan
 # fails when Cloudflare has drifted away from main. It is not a required check,
 # because it cannot run in the merge queue: do not merge while it is red.
 #
-# SECURITY. This workflow uses `pull_request_target`, so it can read secrets
-# even on a pull request from a fork. That is only safe because it never runs
-# code that came from the fork:
+# SECURITY. This workflow uses `pull_request`, so GitHub gives it no secrets on
+# a pull request from a fork. Both jobs are skipped there. To plan a change
+# from a fork, a maintainer reads it, then pushes it to a branch in this
+# repository.
 #
-#   1. It checks out main, which is trusted, and runs main's scripts.
-#   2. From the fork it copies only the zone files at the repository root.
-#      Those are data. octoDNS parses them, it does not execute them.
+# Do not change the trigger to `pull_request_target`. That event gives the
+# secrets to pull requests from forks, and GitHub blocks it on public
+# repositories.
 #
-# Do not add a step that runs a script, a Makefile, an action, or a dependency
-# install from the pull request. That would hand the Cloudflare token to
-# whoever opened the pull request.
+# On a branch in this repository, the plan still runs only main's scripts:
+#
+#   1. It checks out main, which is reviewed, and runs main's scripts.
+#   2. From the pull request it copies only the zone files at the repository
+#      root. Those are data. octoDNS parses them, it does not execute them.
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 permissions:
@@ -30,12 +33,13 @@ concurrency:
 jobs:
   plan:
     name: plan the change
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
       contents: read
       pull-requests: write
     steps:
-      - name: Check out main (trusted code)
+      - name: Check out main (reviewed code)
         uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.base.ref }}
@@ -52,7 +56,7 @@ jobs:
         run: |
           set -eu
           # Replace only the zone files. Everything else, including bin/ and
-          # config/, stays on main's trusted version.
+          # config/, stays on main's version.
           rm -f ./*.yaml
           cp .pull-request/*.yaml ./ 2>/dev/null || true
           rm -rf .pull-request
@@ -111,11 +115,10 @@ jobs:
     name: cloudflare in sync
     runs-on: ubuntu-latest
     # The nightly sync pull request exists to fix drift, so it must not be
-    # blocked by drift. The repository check matters: without it, anybody could
-    # skip this gate by naming their fork's branch `cloudflare-sync`.
+    # blocked by drift.
     if: >-
-      !(github.event.pull_request.head.repo.full_name == github.repository &&
-        github.event.pull_request.head.ref == 'cloudflare-sync')
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref != 'cloudflare-sync'
     steps:
       - name: Check out main
         uses: actions/checkout@v7

@@ -24,16 +24,14 @@ as serious:
 
 ## How the workflows protect the tokens
 
-`plan.yml` runs on `pull_request_target`, so it can read secrets even for a
-pull request from a fork. It only stays safe because of one rule:
+`plan.yml` runs on `pull_request`, so GitHub gives it no secrets for a pull
+request from a fork, and its jobs are skipped there. Do not change the trigger
+to `pull_request_target`, which gives the secrets to pull requests from forks.
 
-> It checks out `main` and runs `main`'s scripts. From the pull request it
-> copies only the zone files at the repository root, which are data.
-
-Anything that runs code, an action, or a dependency install from the pull
-request breaks that rule and hands the Cloudflare token to whoever opened the
-pull request. `validate.yml` is the workflow that runs against pull request
-code, and it holds no secrets.
+For a branch in this repository, it checks out `main` and runs `main`'s
+scripts. From the pull request it copies only the zone files at the repository
+root, which are data. `validate.yml` is the workflow that runs against pull
+request code, and it holds no secrets.
 
 The token used for a plan is read only. Only `deploy.yml`, which runs after a
 merge, uses a token that can write.

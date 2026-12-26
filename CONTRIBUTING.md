@@ -15,7 +15,8 @@ Thank you for helping run the Patchwork Labs DNS. This file covers the rules. Th
    an email, a Patchwork id (`PWL...`), or both. The `dns records` check
    enforces it.
 5. Read the `octoDNS plan` comment on your pull request before you ask for a
-   review. It is the exact list of changes the merge will make.
+   review. It is the exact list of changes the merge will make. A pull request
+   from a fork gets the plan after a reviewer pushes it to this repository.
 6. Answer review comments on the same pull request. Do not close it and open a
    new one.
 
@@ -89,4 +90,5 @@ files by itself every night, so a bug in it is a bug in production DNS.
 
 Never loosen the security note at the top of
 [`.github/workflows/plan.yml`](./.github/workflows/plan.yml) without
-understanding it. That workflow can read secrets on a pull request from a fork.
+understanding it. That workflow reads a Cloudflare token, so it must not run on
+a pull request from a fork.

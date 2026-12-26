@@ -85,6 +85,10 @@ A bot posts a **plan** on your pull request. It lists every record the merge
 would create, change, or delete. Read it. If it shows something you did not
 intend, fix your branch.
 
+A pull request from a fork gets no plan, because the plan needs a Cloudflare
+token. A reviewer checks your change, then pushes it to a branch in this
+repository to get the plan.
+
 The code owners are asked to review automatically.
 
 Push more commits to the same branch if the reviewer asks for changes. Do not
@@ -157,7 +161,7 @@ Four workflows do the work:
 | Workflow | Runs when | Does what |
 |---|---|---|
 | [`validate`](./.github/workflows/validate.yml) | Every pull request | Checks the YAML, every record, and the tools tests. Holds no secrets, so it is safe on forks. |
-| [`plan`](./.github/workflows/plan.yml) | Every pull request | Posts the plan as a comment, and fails if Cloudflare has drifted away from `main`. |
+| [`plan`](./.github/workflows/plan.yml) | Every pull request from a branch in this repository | Posts the plan as a comment, and fails if Cloudflare has drifted away from `main`. |
 | [`deploy`](./.github/workflows/deploy.yml) | Push to `main` | Applies the zone files to Cloudflare, then confirms they match. Refuses a plan that deletes more than three records. |
 | [`sync-from-cloudflare`](./.github/workflows/sync-from-cloudflare.yml) | Nightly | Pulls manual Cloudflare changes back into the zone files as a pull request. |
 
