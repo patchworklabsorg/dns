@@ -155,47 +155,6 @@ api: # ada@patchworklabs.org
         self.merge()
         safe_load(self.result(), enforce_order=True, order_mode="natural")
 
-    def test_records_use_natural_order_not_plain_alphabetical(self):
-        # natsort puts ns2 before ns10. Plain sorted() does the opposite and
-        # octoDNS would reject the file.
-        self.write_live(
-            """---
-ns10:
-  - ttl: 600
-    type: A
-    value: 192.0.2.10
-ns2:
-  - ttl: 600
-    type: A
-    value: 192.0.2.2
-"""
-        )
-        self.merge()
-        result = self.result()
-        self.assertLess(result.index("ns2:"), result.index("ns10:"))
-
-    def test_records_are_sorted_with_the_root_first(self):
-        self.write_live(
-            """---
-zeta: # grace@patchworklabs.org
-  - ttl: 600
-    type: A
-    value: 192.0.2.1
-"": # eboard
-  - ttl: 300
-    type: A
-    value: 192.0.2.5
-api: # ada@patchworklabs.org
-  - ttl: 600
-    type: CNAME
-    value: api.example.com.
-"""
-        )
-        self.merge()
-        result = self.result()
-        order = [result.index(k) for k in ('""', "api:", "zeta:")]
-        self.assertEqual(sorted(order), order)
-
     def test_output_is_still_valid_yaml(self):
         self.write_live(
             REPO_FILE

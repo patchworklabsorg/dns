@@ -85,6 +85,23 @@ A bot posts a **plan** on your pull request. It lists every record the merge
 would create, change, or delete. Read it. If it shows something you did not
 intend, fix your branch.
 
+A pull request from a fork gets no plan and no drift check, because both need a
+Cloudflare token. They show as skipped, which is not a pass. A reviewer checks
+your change, copies only the zone files (`*.yaml` in the root) to a branch in
+this repository, and merges the pull request from that branch. The reviewer
+never pushes your branch here, because a workflow file in it would run with this
+repository's secrets.
+
+For the reviewer: this command copies only the zone files at the root. Without
+`:(glob)`, the pattern also matches files under `.github/`.
+
+```sh
+git checkout <commit of the fork> -- ':(glob)*.yaml'
+```
+
+Review and copy any other change separately, never a file under `.github/`.
+Then close the pull request from the fork.
+
 The code owners are asked to review automatically.
 
 Push more commits to the same branch if the reviewer asks for changes. Do not
@@ -157,7 +174,7 @@ Four workflows do the work:
 | Workflow | Runs when | Does what |
 |---|---|---|
 | [`validate`](./.github/workflows/validate.yml) | Every pull request | Checks the YAML, every record, and the tools tests. Holds no secrets, so it is safe on forks. |
-| [`plan`](./.github/workflows/plan.yml) | Every pull request | Posts the plan as a comment, and fails if Cloudflare has drifted away from `main`. |
+| [`plan`](./.github/workflows/plan.yml) | Every pull request from a branch in this repository | Posts the plan as a comment, and fails if Cloudflare has drifted away from `main`. |
 | [`deploy`](./.github/workflows/deploy.yml) | Push to `main` | Applies the zone files to Cloudflare, then confirms they match. Refuses a plan that deletes more than three records. |
 | [`sync-from-cloudflare`](./.github/workflows/sync-from-cloudflare.yml) | Nightly | Pulls manual Cloudflare changes back into the zone files as a pull request. |
 

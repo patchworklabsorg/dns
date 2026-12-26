@@ -142,7 +142,7 @@ checks:
 `yaml syntax`, `dns records`, `tools tests`.
 
 Do not require `plan the change` or `cloudflare in sync`. They run on
-`pull_request_target` only, so they never report in the merge queue, and the
+`pull_request` only, so they never report in the merge queue, and the
 queue would stop. Read both on the pull request before you add it to the queue.
 
 Apply it only after these workflows are on `main` and step 3 has merged.
