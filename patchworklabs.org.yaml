@@ -98,6 +98,14 @@ cio._domainkey.cio160924.cio: # PWL7A1CE1F3CB / jasper@patchworklabs.org
   type: TXT
   value: k=rsa\; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0eVU0HCCkUK5FPCvMoX03lgTqTNWEkYA61pKilwmMif+B/L+AlLqQVywt22RLAWCpiJv3hRUFi4UmdXbAZzWjhVY5Mem8F1XqWvu6Xv1yAIC08tX+3vMH+5gdp/SJ8I1z2tmJXNMYbeAC3jK6uxOoY+Mcs63VLtstVJqqmFfJv454D4A8m5ckqb/ltkf6+dlxpC5mHx0IAf7ybek4fCKSlSIwCRI3M1rX2Jhh3KpvQkce4x53Hinj14t5w5u+eCdNUljUuyjjZBq1BMQn65p0FeJ4A6y8jxQXJM44Wajtd+zuDFK1AL8rrbFTgtkezurZvZCSZQSa1UfUkIegAbx2wIDAQAB
 
+# BIMI: the logo that mail apps can show next to our email. The file lives in
+# patchworklabsorg/patchworklabs.org (public/bimi-logo.svg). The value uses www
+# because the apex redirects. No certificate, so Gmail does not show the logo.
+default._bimi: # @patchworklabsorg/infra
+  ttl: 3600
+  type: TXT
+  value: v=BIMI1\; l=https://www.patchworklabs.org/bimi-logo.svg
+
 # Short links to external forms, e.g. /ganymede. Traefik on alastor redirects
 # each path (patchworklabsorg/infra nixosModules.forms-alastor).
 forms: # adam.sidwa@patchworklabs.org
