@@ -92,6 +92,16 @@ this repository, and merges the pull request from that branch. The reviewer
 never pushes your branch here, because a workflow file in it would run with this
 repository's secrets.
 
+For the reviewer: this command copies only the zone files at the root. Without
+`:(glob)`, the pattern also matches files under `.github/`.
+
+```sh
+git checkout <commit of the fork> -- ':(glob)*.yaml'
+```
+
+Review and copy any other change separately, never a file under `.github/`.
+Then close the pull request from the fork.
+
 The code owners are asked to review automatically.
 
 Push more commits to the same branch if the reviewer asks for changes. Do not
