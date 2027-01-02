@@ -367,12 +367,31 @@ vpn: # @patchworklabsorg/infra
 
 # Weave, the Patchwork Labs IDP, on alastor.
 weave: # @patchworklabsorg/weave
-  octodns:
+  - octodns:
       cloudflare:
+        auto-ttl: true
         proxied: true
-  ttl: 120
-  type: A
-  value: 129.213.163.213
+    ttl: 300
+    type: A
+    value: 129.213.163.213
+  - octodns:
+      cloudflare:
+        auto-ttl: true
+    ttl: 300
+    type: MX
+    values:
+      - exchange: route1.mx.cloudflare.net.
+        preference: 22
+      - exchange: route3.mx.cloudflare.net.
+        preference: 63
+      - exchange: route2.mx.cloudflare.net.
+        preference: 75
+  - octodns:
+      cloudflare:
+        auto-ttl: true
+    ttl: 300
+    type: TXT
+    value: v=spf1 include:_spf.mx.cloudflare.net ~all
 
 weave-kyc-proposal: # PWL7A1CE1F3CB / jasper@patchworklabs.org
   ttl: 300
