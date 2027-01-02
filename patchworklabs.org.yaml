@@ -106,6 +106,16 @@ default._bimi: # @patchworklabsorg/infra
   type: TXT
   value: v=BIMI1\; l=https://www.patchworklabs.org/bimi-logo.svg
 
+# Emojibot, the Slack bot for #emojibot, on warp behind alastor's edge
+# (patchworklabsorg/infra hosts/warp/emojibot.nix). Slack calls /slack on it.
+emojibot: # @patchworklabsorg/infra
+  octodns:
+      cloudflare:
+        proxied: true
+  ttl: 120
+  type: A
+  value: 129.213.163.213
+
 # Short links to external forms, e.g. /ganymede. Traefik on alastor redirects
 # each path (patchworklabsorg/infra nixosModules.forms-alastor).
 forms: # adam.sidwa@patchworklabs.org
